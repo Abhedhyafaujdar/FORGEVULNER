@@ -1,0 +1,32 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Database & Runtime Logs / Outputs
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+logs/
+reports_output/
+scans_output/
+
+# IDE & OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

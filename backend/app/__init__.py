@@ -1,0 +1,1 @@
+"""FORGEVULNER FastAPI application package."""

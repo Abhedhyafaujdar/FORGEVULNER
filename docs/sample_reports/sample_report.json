@@ -1,0 +1,159 @@
+{
+  "scan_id": 1,
+  "generated_at": "2026-12-06T17:30:41.532151Z",
+  "target_url": "http://127.0.0.1:54858/",
+  "hostname": "127.0.0.1",
+  "resolved_ips": [
+    "127.0.0.1"
+  ],
+  "executive_summary": "Assessment of http://127.0.0.1:54858/ identified 9 findings (High overall risk).",
+  "scope": "Authorized target: http://127.0.0.1:54858/.",
+  "methodology": "FORGEVULNER automated assessment + manual validation workflow.",
+  "open_ports": [
+    {
+      "port": 54858,
+      "protocol": "tcp",
+      "state": "open",
+      "service": "unknown",
+      "version": null
+    }
+  ],
+  "technologies": [
+    "Nginx",
+    "Express.js",
+    "Angular",
+    "OWASP Juice Shop"
+  ],
+  "risk_summary": {
+    "total_findings": 9,
+    "overall_rating": "High",
+    "severity_counts": {
+      "critical": 0,
+      "high": 1,
+      "medium": 1,
+      "low": 5,
+      "informational": 2
+    },
+    "max_cvss_score": 7.5,
+    "findings": [
+      {
+        "module": "reconnaissance",
+        "category": "Information Disclosure",
+        "title": "Server Banner Exposed",
+        "severity": "informational",
+        "confidence": "confirmed",
+        "requires_manual_validation": false,
+        "evidence": "Server: BaseHTTP/0.6 Python/3.14.7, nginx/1.24.0",
+        "remediation": "Suppress or generalize the Server response header.",
+        "cvss_score": 0.0,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "business_impact": "Informational observation useful for attack-surface awareness."
+      },
+      {
+        "module": "reconnaissance",
+        "category": "Information Disclosure",
+        "title": "X-Powered-By Header Exposed",
+        "severity": "low",
+        "confidence": "confirmed",
+        "requires_manual_validation": false,
+        "evidence": "X-Powered-By: Express",
+        "remediation": "Remove the X-Powered-By header in framework/proxy configuration.",
+        "cvss_score": 3.1,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "business_impact": "Low-impact hardening gap with limited standalone exploitability."
+      },
+      {
+        "module": "http_security",
+        "category": "Security Misconfiguration",
+        "title": "Missing Content-Security-Policy Header",
+        "severity": "medium",
+        "confidence": "confirmed",
+        "requires_manual_validation": false,
+        "evidence": "Response did not include the 'Content-Security-Policy' header.",
+        "remediation": "Define a restrictive Content-Security-Policy to mitigate XSS and data injection.",
+        "cvss_score": 5.3,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "business_impact": "Moderate risk that weakens defense-in-depth or aids further attacks."
+      },
+      {
+        "module": "http_security",
+        "category": "Security Misconfiguration",
+        "title": "Missing X-Frame-Options Header",
+        "severity": "low",
+        "confidence": "confirmed",
+        "requires_manual_validation": false,
+        "evidence": "Response did not include the 'X-Frame-Options' header.",
+        "remediation": "Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors) to prevent clickjacking.",
+        "cvss_score": 3.1,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "business_impact": "Low-impact hardening gap with limited standalone exploitability."
+      },
+      {
+        "module": "http_security",
+        "category": "Security Misconfiguration",
+        "title": "Missing X-Content-Type-Options Header",
+        "severity": "low",
+        "confidence": "confirmed",
+        "requires_manual_validation": false,
+        "evidence": "Response did not include the 'X-Content-Type-Options' header.",
+        "remediation": "Set X-Content-Type-Options: nosniff to prevent MIME-type sniffing.",
+        "cvss_score": 3.1,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "business_impact": "Low-impact hardening gap with limited standalone exploitability."
+      },
+      {
+        "module": "http_security",
+        "category": "Security Misconfiguration",
+        "title": "Missing Referrer-Policy Header",
+        "severity": "informational",
+        "confidence": "confirmed",
+        "requires_manual_validation": false,
+        "evidence": "Response did not include the 'Referrer-Policy' header.",
+        "remediation": "Set Referrer-Policy (e.g., strict-origin-when-cross-origin) to limit referrer leakage.",
+        "cvss_score": 0.0,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "business_impact": "Informational observation useful for attack-surface awareness."
+      },
+      {
+        "module": "http_security",
+        "category": "Session Management",
+        "title": "Cookie 'session' Missing HttpOnly Flag",
+        "severity": "low",
+        "confidence": "confirmed",
+        "requires_manual_validation": false,
+        "evidence": "Set-Cookie for 'session' lacks HttpOnly.",
+        "remediation": "Add the HttpOnly attribute to prevent client-side script access.",
+        "cvss_score": 3.1,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "business_impact": "Low-impact hardening gap with limited standalone exploitability."
+      },
+      {
+        "module": "http_security",
+        "category": "Session Management",
+        "title": "Cookie 'session' Missing SameSite Attribute",
+        "severity": "low",
+        "confidence": "confirmed",
+        "requires_manual_validation": false,
+        "evidence": "Set-Cookie for 'session' lacks SameSite.",
+        "remediation": "Set SameSite=Lax or SameSite=Strict to mitigate CSRF.",
+        "cvss_score": 3.1,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "business_impact": "Low-impact hardening gap with limited standalone exploitability."
+      },
+      {
+        "module": "vulnerabilities",
+        "category": "Authentication Weakness",
+        "title": "Password Input Served Over Cleartext HTTP",
+        "severity": "high",
+        "confidence": "confirmed",
+        "requires_manual_validation": false,
+        "evidence": "Password input field detected over unencrypted HTTP at http://127.0.0.1:54858/.",
+        "remediation": "Serve all authentication forms exclusively over HTTPS.",
+        "cvss_score": 7.5,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "business_impact": "High risk of sensitive data exposure, credential interception, or injection."
+      }
+    ]
+  },
+  "conclusion": "Review and remediate findings according to severity and business impact."
+}

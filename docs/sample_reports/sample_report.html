@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FORGEVULNER Security Report - 127.0.0.1</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; color: #1f2937; }
+    h1, h2 { color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.3rem; }
+    .meta { background: #f8fafc; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+    .critical { background: #fee2e2; color: #991b1b; }
+    .high { background: #ffedd5; color: #9a3412; }
+    .medium { background: #fef3c7; color: #92400e; }
+    .low { background: #e0f2fe; color: #075985; }
+    .informational { background: #f1f5f9; color: #334155; }
+    .finding { border: 1px solid #cbd5e1; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>FORGEVULNER Security Assessment Report</h1>
+  <div class="meta">
+    <p><strong>Target:</strong> http://127.0.0.1:54858/</p>
+    <p><strong>Overall Risk:</strong> High
+       (Max CVSS: 7.5)</p>
+    <p><strong>Generated At:</strong> 2026-12-06T17:30:41.537727+00:00</p>
+  </div>
+
+  <h2>Executive Summary</h2>
+  <p>Assessment of http://127.0.0.1:54858/ identified 9 findings (High overall risk).</p>
+
+  <h2>Scope &amp; Methodology</h2>
+  <p><strong>Scope:</strong> Authorized target: http://127.0.0.1:54858/.</p>
+  <p><strong>Methodology:</strong> FORGEVULNER automated assessment + manual validation workflow.</p>
+
+  <h2>Reconnaissance &amp; Attack Surface</h2>
+  <p><strong>Resolved IPs:</strong> 127.0.0.1</p>
+  <p><strong>Detected Technologies:</strong>
+    Nginx, Express.js, Angular, OWASP Juice Shop</p>
+  <p><strong>Open TCP Ports:</strong>
+    
+      
+        54858/tcp (unknown)
+      
+    
+  </p>
+
+  <h2>Findings (9)</h2>
+  
+  <div class="finding">
+    <h3>
+      Server Banner Exposed
+      <span class="badge informational">INFORMATIONAL</span>
+    </h3>
+    <p><strong>Module:</strong> reconnaissance | <strong>Category:</strong> Information Disclosure |
+       <strong>CVSS:</strong> 0.0 |
+       <strong>Manual Validation:</strong>
+       No</p>
+    <p><strong>Evidence:</strong> Server: BaseHTTP/0.6 Python/3.14.7, nginx/1.24.0</p>
+    <p><strong>Business Impact:</strong> Informational observation useful for attack-surface awareness.</p>
+    <p><strong>Remediation:</strong> Suppress or generalize the Server response header.</p>
+  </div>
+  
+  <div class="finding">
+    <h3>
+      X-Powered-By Header Exposed
+      <span class="badge low">LOW</span>
+    </h3>
+    <p><strong>Module:</strong> reconnaissance | <strong>Category:</strong> Information Disclosure |
+       <strong>CVSS:</strong> 3.1 |
+       <strong>Manual Validation:</strong>
+       No</p>
+    <p><strong>Evidence:</strong> X-Powered-By: Express</p>
+    <p><strong>Business Impact:</strong> Low-impact hardening gap with limited standalone exploitability.</p>
+    <p><strong>Remediation:</strong> Remove the X-Powered-By header in framework/proxy configuration.</p>
+  </div>
+  
+  <div class="finding">
+    <h3>
+      Missing Content-Security-Policy Header
+      <span class="badge medium">MEDIUM</span>
+    </h3>
+    <p><strong>Module:</strong> http_security | <strong>Category:</strong> Security Misconfiguration |
+       <strong>CVSS:</strong> 5.3 |
+       <strong>Manual Validation:</strong>
+       No</p>
+    <p><strong>Evidence:</strong> Response did not include the &#39;Content-Security-Policy&#39; header.</p>
+    <p><strong>Business Impact:</strong> Moderate risk that weakens defense-in-depth or aids further attacks.</p>
+    <p><strong>Remediation:</strong> Define a restrictive Content-Security-Policy to mitigate XSS and data injection.</p>
+  </div>
+  
+  <div class="finding">
+    <h3>
+      Missing X-Frame-Options Header
+      <span class="badge low">LOW</span>
+    </h3>
+    <p><strong>Module:</strong> http_security | <strong>Category:</strong> Security Misconfiguration |
+       <strong>CVSS:</strong> 3.1 |
+       <strong>Manual Validation:</strong>
+       No</p>
+    <p><strong>Evidence:</strong> Response did not include the &#39;X-Frame-Options&#39; header.</p>
+    <p><strong>Business Impact:</strong> Low-impact hardening gap with limited standalone exploitability.</p>
+    <p><strong>Remediation:</strong> Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors) to prevent clickjacking.</p>
+  </div>
+  
+  <div class="finding">
+    <h3>
+      Missing X-Content-Type-Options Header
+      <span class="badge low">LOW</span>
+    </h3>
+    <p><strong>Module:</strong> http_security | <strong>Category:</strong> Security Misconfiguration |
+       <strong>CVSS:</strong> 3.1 |
+       <strong>Manual Validation:</strong>
+       No</p>
+    <p><strong>Evidence:</strong> Response did not include the &#39;X-Content-Type-Options&#39; header.</p>
+    <p><strong>Business Impact:</strong> Low-impact hardening gap with limited standalone exploitability.</p>
+    <p><strong>Remediation:</strong> Set X-Content-Type-Options: nosniff to prevent MIME-type sniffing.</p>
+  </div>
+  
+  <div class="finding">
+    <h3>
+      Missing Referrer-Policy Header
+      <span class="badge informational">INFORMATIONAL</span>
+    </h3>
+    <p><strong>Module:</strong> http_security | <strong>Category:</strong> Security Misconfiguration |
+       <strong>CVSS:</strong> 0.0 |
+       <strong>Manual Validation:</strong>
+       No</p>
+    <p><strong>Evidence:</strong> Response did not include the &#39;Referrer-Policy&#39; header.</p>
+    <p><strong>Business Impact:</strong> Informational observation useful for attack-surface awareness.</p>
+    <p><strong>Remediation:</strong> Set Referrer-Policy (e.g., strict-origin-when-cross-origin) to limit referrer leakage.</p>
+  </div>
+  
+  <div class="finding">
+    <h3>
+      Cookie &#39;session&#39; Missing HttpOnly Flag
+      <span class="badge low">LOW</span>
+    </h3>
+    <p><strong>Module:</strong> http_security | <strong>Category:</strong> Session Management |
+       <strong>CVSS:</strong> 3.1 |
+       <strong>Manual Validation:</strong>
+       No</p>
+    <p><strong>Evidence:</strong> Set-Cookie for &#39;session&#39; lacks HttpOnly.</p>
+    <p><strong>Business Impact:</strong> Low-impact hardening gap with limited standalone exploitability.</p>
+    <p><strong>Remediation:</strong> Add the HttpOnly attribute to prevent client-side script access.</p>
+  </div>
+  
+  <div class="finding">
+    <h3>
+      Cookie &#39;session&#39; Missing SameSite Attribute
+      <span class="badge low">LOW</span>
+    </h3>
+    <p><strong>Module:</strong> http_security | <strong>Category:</strong> Session Management |
+       <strong>CVSS:</strong> 3.1 |
+       <strong>Manual Validation:</strong>
+       No</p>
+    <p><strong>Evidence:</strong> Set-Cookie for &#39;session&#39; lacks SameSite.</p>
+    <p><strong>Business Impact:</strong> Low-impact hardening gap with limited standalone exploitability.</p>
+    <p><strong>Remediation:</strong> Set SameSite=Lax or SameSite=Strict to mitigate CSRF.</p>
+  </div>
+  
+  <div class="finding">
+    <h3>
+      Password Input Served Over Cleartext HTTP
+      <span class="badge high">HIGH</span>
+    </h3>
+    <p><strong>Module:</strong> vulnerabilities | <strong>Category:</strong> Authentication Weakness |
+       <strong>CVSS:</strong> 7.5 |
+       <strong>Manual Validation:</strong>
+       No</p>
+    <p><strong>Evidence:</strong> Password input field detected over unencrypted HTTP at http://127.0.0.1:54858/.</p>
+    <p><strong>Business Impact:</strong> High risk of sensitive data exposure, credential interception, or injection.</p>
+    <p><strong>Remediation:</strong> Serve all authentication forms exclusively over HTTPS.</p>
+  </div>
+  
+
+  <h2>Conclusion</h2>
+  <p>Review and remediate findings according to severity and business impact.</p>
+</body>
+</html>
