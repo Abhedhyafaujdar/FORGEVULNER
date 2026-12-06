@@ -67,3 +67,8 @@ class ForgevulnerApiClient:
         )
         resp.raise_for_status()
         return resp.content
+
+    def list_audit_events(self) -> list[dict[str, Any]]:
+        resp = requests.get(f"{self.base_url}/api/v1/targets/audit-events", timeout=self.timeout)
+        resp.raise_for_status()
+        return resp.json()

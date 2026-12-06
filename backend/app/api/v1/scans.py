@@ -46,6 +46,8 @@ class ScanSummaryItem(BaseModel):
     target_url: str
     status: str
     findings_count: int
+    overall_risk: str = "Informational"
+    duration_seconds: float | None = None
     created_at: datetime
 
 
@@ -228,16 +230,28 @@ def _build_report_from_scan(scan: Scan) -> ScanReport:
 def list_scans(db: Annotated[Session, Depends(get_db)]) -> list[ScanSummaryItem]:
     """Return recent scans stored in SQLite."""
     scans = db.scalars(select(Scan).order_by(Scan.id.desc()).limit(25)).all()
-    return [
-        ScanSummaryItem(
-            scan_id=s.id,
-            target_url=s.target.normalized_url,
-            status=s.status,
-            findings_count=len(s.findings),
-            created_at=s.created_at,
+    severity_rank = ["critical", "high", "medium", "low", "informational"]
+    items: list[ScanSummaryItem] = []
+    for s in scans:
+        sev_set = {f.severity.lower() for f in s.findings}
+        overall = next((lvl.title() for lvl in severity_rank if lvl in sev_set), "Informational")
+        duration = (
+            round((s.completed_at - s.started_at).total_seconds(), 1)
+            if s.started_at and s.completed_at
+            else None
         )
-        for s in scans
-    ]
+        items.append(
+            ScanSummaryItem(
+                scan_id=s.id,
+                target_url=s.target.normalized_url,
+                status=s.status,
+                findings_count=len(s.findings),
+                overall_risk=overall,
+                duration_seconds=duration,
+                created_at=s.created_at,
+            )
+        )
+    return items
 
 
 @router.get("/{scan_id}", response_model=ScanReport, summary="Retrieve a persisted scan report")

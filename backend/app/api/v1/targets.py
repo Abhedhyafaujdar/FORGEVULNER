@@ -1,7 +1,10 @@
 import logging
+from datetime import datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
+from pydantic import BaseModel
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app.core.authorization import TargetAuthorizer
@@ -12,6 +15,38 @@ from backend.app.schemas.target import TargetValidationRequest, TargetValidation
 
 router = APIRouter(prefix="/targets", tags=["Targets"])
 audit_logger = logging.getLogger("forgevulner.audit")
+
+
+class AuditEventItem(BaseModel):
+    """Serialized audit trail record."""
+
+    id: int
+    event_type: str
+    target: str
+    outcome: str
+    detail: str
+    created_at: datetime
+
+
+@router.get(
+    "/audit-events",
+    response_model=list[AuditEventItem],
+    summary="List recent target authorization audit events",
+)
+def list_audit_events(db: Annotated[Session, Depends(get_db)]) -> list[AuditEventItem]:
+    """Return recent target authorization audit events from SQLite."""
+    events = db.scalars(select(AuditEvent).order_by(AuditEvent.id.desc()).limit(50)).all()
+    return [
+        AuditEventItem(
+            id=e.id,
+            event_type=e.event_type,
+            target=e.target,
+            outcome=e.outcome,
+            detail=e.detail,
+            created_at=e.created_at,
+        )
+        for e in events
+    ]
 
 
 @router.post(
